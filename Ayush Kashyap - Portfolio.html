@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayush Kashyap — Graphic Designer</title>
+<meta name="description" content="Portfolio of Ayush Kashyap, graphic designer specialising in luxury e-commerce, brand identity and performance creative.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Work+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B1712;
+    --ink-2:#241F17;
+    --paper:#EFE7D2;
+    --paper-2:#E2D6AF;
+    --rani:#C13C63;
+    --zari:#B4903A;
+    --emerald:#2C5C4C;
+    --stitch: rgba(239,231,210,0.28);
+    --ink-soft: rgba(239,231,210,0.62);
+    --ink-faint: rgba(239,231,210,0.38);
+    --max: 1120px;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+  }
+
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(239,231,210,0.06) 1px, transparent 1.6px);
+    background-size:28px 28px;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  h1,h2,h3{ font-family:'Fraunces', serif; margin:0; font-weight:600; letter-spacing:-0.01em; }
+  em{ font-style:italic; font-family:'Fraunces', serif; }
+  p{ margin:0; }
+
+  ::selection{ background:var(--rani); color:var(--paper); }
+
+  :focus-visible{
+    outline:2px solid var(--zari);
+    outline-offset:3px;
+  }
+
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--zari);
+    margin:0 0 0.9rem;
+  }
+
+  .wrap{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:0 clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.in-view{
+    opacity:1;
+    transform:translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+  }
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    display:flex;
+    align-items:center;
+    gap:1.5rem;
+    padding:0.9rem clamp(1.25rem, 4vw, 2.5rem);
+    background:rgba(27,23,18,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--stitch);
+  }
+  .nav-mark{
+    width:38px; height:38px; flex:none;
+    border:1.5px solid var(--ink-soft);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Mono', monospace;
+    font-size:0.8rem;
+    letter-spacing:0.03em;
+  }
+  .nav-links{
+    display:flex;
+    gap:1.4rem;
+    overflow-x:auto;
+    scrollbar-width:none;
+    font-family:'Space Mono', monospace;
+    font-size:0.74rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    flex:1;
+  }
+  .nav-links::-webkit-scrollbar{ display:none; }
+  .nav-links a{ white-space:nowrap; transition:color 0.2s ease; }
+  .nav-links a:hover{ color:var(--paper); }
+  .nav-cta{
+    flex:none;
+    font-family:'Space Mono', monospace;
+    font-size:0.74rem;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    padding:0.5rem 0.9rem;
+    border:1px solid var(--zari);
+    border-radius:2px;
+    color:var(--zari);
+    transition:background 0.2s ease, color 0.2s ease;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{ background:var(--zari); color:var(--ink); }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    padding:clamp(3rem,10vh,6rem) clamp(1.25rem,4vw,2.5rem) 0;
+    overflow:hidden;
+  }
+  .hero-inner{
+    max-width:var(--max);
+    margin:0 auto;
+    position:relative;
+  }
+  .hero-name{
+    font-size:clamp(3.4rem, 13vw, 8.6rem);
+    line-height:0.92;
+    letter-spacing:-0.02em;
+    margin:0.6rem 0 1.6rem;
+  }
+  .hero-name span{ display:block; }
+  .hero-tagline{
+    max-width:34rem;
+    font-size:clamp(1.05rem, 1.6vw, 1.3rem);
+    color:var(--ink-soft);
+    margin-bottom:2.2rem;
+  }
+  .hero-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0.9rem;
+    margin-bottom:3.5rem;
+  }
+
+  .tag-btn{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Space Mono', monospace;
+    font-size:0.8rem;
+    letter-spacing:0.02em;
+    padding:0.7rem 1.1rem 0.7rem 1.7rem;
+    clip-path:polygon(0% 50%, 16px 0%, 100% 0%, 100% 100%, 16px 100%);
+    transition:transform 0.2s ease, background 0.2s ease;
+  }
+  .tag-btn::before{
+    content:'';
+    position:absolute;
+    left:8px; top:50%;
+    width:6px; height:6px;
+    border-radius:50%;
+    background:var(--ink);
+    transform:translateY(-50%);
+    box-shadow:0 0 0 1px rgba(27,23,18,0.35);
+  }
+  .tag-btn:hover{ transform:translateY(-2px); background:var(--zari); }
+  .tag-btn--ghost{
+    background:transparent;
+    color:var(--paper);
+    border:1px dashed var(--stitch);
+    clip-path:none;
+    padding:0.7rem 1.1rem;
+  }
+  .tag-btn--ghost::before{ display:none; }
+  .tag-btn--ghost:hover{ background:rgba(239,231,210,0.06); }
+
+  /* ---------- marquee ---------- */
+  .marquee{
+    border-top:1px dashed var(--stitch);
+    border-bottom:1px dashed var(--stitch);
+    overflow:hidden;
+    white-space:nowrap;
+    padding:0.9rem 0;
+  }
+  .marquee-track{
+    display:inline-flex;
+    gap:1.6rem;
+    animation:scroll-left 32s linear infinite;
+    font-family:'Space Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .marquee-track span.dot{ color:var(--rani); }
+  @keyframes scroll-left{
+    from{ transform:translateX(0); }
+    to{ transform:translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .marquee-track{ animation:none; }
+  }
+
+  .hero-stamp{
+    position:absolute;
+    top:0.5rem;
+    right:clamp(0.5rem,3vw,1.5rem);
+    width:132px;
+    height:132px;
+    border:1.5px dashed var(--ink-soft);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    font-family:'Space Mono', monospace;
+    font-size:0.62rem;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    transform:rotate(8deg);
+    padding:0.8rem;
+  }
+  @media (max-width:700px){
+    .hero-stamp{ display:none; }
+  }
+
+  /* ---------- sections ---------- */
+  .section{
+    padding:clamp(4rem,9vh,6.5rem) clamp(1.25rem,4vw,2.5rem);
+    max-width:var(--max);
+    margin:0 auto;
+    border-top:1px dashed var(--stitch);
+  }
+  .section-head h2{
+    font-size:clamp(1.9rem, 3.4vw, 2.7rem);
+    max-width:22ch;
+    margin-bottom:2.6rem;
+  }
+
+  /* ---------- about ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:clamp(2rem,5vw,4rem);
+    align-items:center;
+  }
+  .about-copy p{
+    max-width:38rem;
+    color:var(--ink-soft);
+    margin-bottom:1.1rem;
+    font-size:1.05rem;
+  }
+  .about-copy strong{ color:var(--paper); font-weight:600; }
+  .about-figure{ display:flex; justify-content:center; }
+  .about-figure svg{ width:100%; max-width:280px; }
+  .pattern-line{ fill:none; stroke:var(--paper-2); stroke-width:1.4; }
+  .pattern-dash{ fill:none; stroke:var(--ink-faint); stroke-width:1; stroke-dasharray:4 5; }
+  .pattern-accent{ fill:none; stroke:var(--rani); stroke-width:1.4; }
+  .pattern-fill{ fill:var(--ink-2); }
+  @media (max-width:800px){
+    .about-grid{ grid-template-columns:1fr; }
+    .about-figure{ order:-1; }
+    .about-figure svg{ max-width:200px; }
+  }
+
+  /* ---------- roster ---------- */
+  .tag-grid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:1.1rem 1.4rem;
+  }
+  .swing-tag{
+    position:relative;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Space Mono', monospace;
+    font-size:0.82rem;
+    letter-spacing:0.01em;
+    padding:0.65rem 1rem 0.65rem 1.7rem;
+    clip-path:polygon(0% 50%, 15px 0%, 100% 0%, 100% 100%, 15px 100%);
+    transition:transform 0.25s ease, background 0.25s ease;
+  }
+  .swing-tag::before{
+    content:'';
+    position:absolute;
+    left:7.5px; top:50%;
+    width:6px; height:6px;
+    border-radius:50%;
+    background:var(--ink);
+    transform:translateY(-50%);
+  }
+  .swing-tag:nth-child(odd){ transform:rotate(-2deg); }
+  .swing-tag:nth-child(even){ transform:rotate(1.5deg); }
+  .swing-tag:hover{ transform:translateY(-3px) rotate(0deg); background:var(--rani); color:var(--paper); }
+  .swing-tag:hover::before{ background:var(--paper); }
+
+  /* ---------- experience / timeline ---------- */
+  .timeline{
+    border-left:2px dashed var(--stitch);
+    padding-left:2.2rem;
+    margin-left:0.4rem;
+  }
+  .timeline-item{
+    position:relative;
+    padding-bottom:3rem;
+  }
+  .timeline-item:last-child{ padding-bottom:0; }
+  .timeline-item::before{
+    content:'';
+    position:absolute;
+    left:-2.63rem;
+    top:0.4rem;
+    width:12px; height:12px;
+    border-radius:50%;
+    background:var(--zari);
+    border:2px solid var(--ink);
+    box-shadow:0 0 0 3px var(--ink);
+  }
+  .timeline-date{
+    display:block;
+    font-family:'Space Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.04em;
+    color:var(--zari);
+    margin-bottom:0.4rem;
+  }
+  .timeline-role{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.35rem;
+    margin-bottom:0.15rem;
+  }
+  .timeline-co{
+    font-family:'Space Mono', monospace;
+    font-size:0.78rem;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    color:var(--ink-soft);
+    margin-bottom:0.9rem;
+    display:block;
+  }
+  .timeline-item ul{
+    margin:0;
+    padding-left:1.1rem;
+    color:var(--ink-soft);
+    font-size:0.98rem;
+  }
+  .timeline-item li{ margin-bottom:0.45rem; }
+  .timeline-item li:last-child{ margin-bottom:0; }
+  .timeline-item strong{ color:var(--paper); font-weight:600; }
+
+  /* ---------- toolkit ---------- */
+  .swatch-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(150px,1fr));
+    gap:0.9rem;
+  }
+  .swatch{
+    border:1px solid var(--stitch);
+    border-radius:3px;
+    padding:1rem 1rem 0.9rem;
+    background:var(--ink-2);
+  }
+  .swatch .sw-chip{
+    width:22px; height:22px;
+    border-radius:3px;
+    margin-bottom:0.7rem;
+  }
+  .swatch span{
+    display:block;
+    font-family:'Space Mono', monospace;
+    font-size:0.8rem;
+    color:var(--ink-soft);
+  }
+  .c1{ background:var(--rani); }
+  .c2{ background:var(--zari); }
+  .c3{ background:var(--emerald); }
+  .c4{ background:var(--paper-2); }
+
+  /* ---------- education ---------- */
+  .edu-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1.5rem;
+  }
+  .edu-card{
+    border-top:2px solid var(--zari);
+    padding-top:1.1rem;
+  }
+  .edu-year{
+    font-family:'Space Mono', monospace;
+    font-size:0.76rem;
+    color:var(--zari);
+    letter-spacing:0.04em;
+    margin-bottom:0.5rem;
+    display:block;
+  }
+  .edu-name{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:1.1rem;
+    margin-bottom:0.3rem;
+  }
+  .edu-detail{
+    color:var(--ink-soft);
+    font-size:0.92rem;
+  }
+  @media (max-width:700px){
+    .edu-grid{ grid-template-columns:1fr; gap:2rem; }
+  }
+
+  /* ---------- contact / footer ---------- */
+  .contact{
+    text-align:center;
+    padding:clamp(4.5rem,10vh,7rem) clamp(1.25rem,4vw,2.5rem) 3rem;
+    border-top:1px dashed var(--stitch);
+  }
+  .contact h2{
+    font-size:clamp(2.2rem,6vw,4rem);
+    margin-bottom:2.2rem;
+  }
+  .contact .eyebrow{ text-align:center; }
+  .contact-links{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:0.9rem;
+    margin-bottom:3.5rem;
+  }
+  .foot-note{
+    font-family:'Space Mono', monospace;
+    font-size:0.74rem;
+    color:var(--ink-faint);
+    letter-spacing:0.03em;
+  }
+
+  @media (max-width:700px){
+    .hero-name{ font-size:clamp(2.8rem,15vw,4.5rem); }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="#top" class="nav-mark" aria-label="Back to top">AK</a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#roster">Clients</a>
+    <a href="#experience">Experience</a>
+    <a href="#toolkit">Toolkit</a>
+    <a href="#education">Education</a>
+  </div>
+  <a href="#contact" class="nav-cta">Say hello</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <p class="eyebrow reveal">Graphic Designer — Delhi, India</p>
+    <h1 class="hero-name reveal"><span>Ayush</span><span>Kashyap</span></h1>
+    <p class="hero-tagline reveal"><em>&ldquo;Passionate about simplifying complex ideas through design &mdash; crafting visuals that solve problems with clarity and purpose.&rdquo;</em></p>
+    <div class="hero-actions reveal">
+      <a class="tag-btn" href="https://www.behance.net/ayushkashyap31" target="_blank" rel="noopener">View Behance ↗</a>
+      <a class="tag-btn" href="https://www.linkedin.com/in/ayush-kashyap-95839520b/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="tag-btn tag-btn--ghost" href="mailto:kumarayush0656@gmail.com">kumarayush0656@gmail.com</a>
+      <a class="tag-btn tag-btn--ghost" href="tel:+919304091084">+91 93040 91084</a>
+    </div>
+  </div>
+  <div class="hero-stamp">Sr. Associate<br>Graphic Designer<br>Delhi</div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Luxury E-commerce</span><span class="dot">&#9670;</span>
+      <span>Meta &amp; Social Ads</span><span class="dot">&#9670;</span>
+      <span>Brand Identity</span><span class="dot">&#9670;</span>
+      <span>Packaging &amp; Print</span><span class="dot">&#9670;</span>
+      <span>Shopify Storefronts</span><span class="dot">&#9670;</span>
+      <span>A+ Content / EBC</span><span class="dot">&#9670;</span>
+      <span>Pitch Decks</span><span class="dot">&#9670;</span>
+      <span>Luxury E-commerce</span><span class="dot">&#9670;</span>
+      <span>Meta &amp; Social Ads</span><span class="dot">&#9670;</span>
+      <span>Brand Identity</span><span class="dot">&#9670;</span>
+      <span>Packaging &amp; Print</span><span class="dot">&#9670;</span>
+      <span>Shopify Storefronts</span><span class="dot">&#9670;</span>
+      <span>A+ Content / EBC</span><span class="dot">&#9670;</span>
+      <span>Pitch Decks</span><span class="dot">&#9670;</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section id="about" class="section about">
+    <div class="section-head reveal">
+      <p class="eyebrow">About</p>
+      <h2>Trained in construction. Working in pixels.</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <p>Ayush started at the <strong>Footwear Design &amp; Development Institute of India</strong>, learning how a product is actually built before he ever opened Illustrator. That instinct &mdash; for structure, proportion and material &mdash; followed him straight into graphic design.</p>
+        <p>Four years on, he leads visual strategy for some of India&rsquo;s best-known couture and lifestyle labels: high-fidelity e-commerce assets, performance social campaigns, packaging, and the occasional Shopify storefront built from scratch. The brief changes; the goal doesn&rsquo;t &mdash; make the complicated feel obvious.</p>
+      </div>
+      <div class="about-figure reveal">
+        <svg viewBox="0 0 260 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Abstract garment pattern piece illustration">
+          <path class="pattern-line" d="M60 20 C 40 60, 30 120, 35 200 C 38 250, 50 290, 70 320 L 190 320 C 210 290, 222 250, 225 200 C 230 120, 220 60, 200 20 Z"/>
+          <path class="pattern-dash" d="M78 34 C 60 70, 52 125, 56 195 C 59 240, 68 275, 84 305"/>
+          <path class="pattern-dash" d="M182 34 C 200 70, 208 125, 204 195 C 201 240, 192 275, 176 305"/>
+          <path class="pattern-accent" d="M110 90 L 130 115 L 150 90"/>
+          <path class="pattern-accent" d="M108 230 L 130 210 L 152 230"/>
+          <line class="pattern-line" x1="130" y1="55" x2="130" y2="285"/>
+          <path class="pattern-line" d="M130 55 L 124 66 L 136 66 Z"/>
+          <path class="pattern-line" d="M130 285 L 124 274 L 136 274 Z"/>
+          <circle class="pattern-fill" cx="130" cy="170" r="3"/>
+          <path class="pattern-dash" d="M40 210 L 28 210"/>
+          <path class="pattern-dash" d="M220 210 L 232 210"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="roster" class="section roster">
+    <div class="section-head reveal">
+      <p class="eyebrow">Client Roster</p>
+      <h2>Labels he&rsquo;s designed for</h2>
+    </div>
+    <div class="tag-grid reveal">
+      <span class="swing-tag">Tarun Tahiliani</span>
+      <span class="swing-tag">Ridhi Mehra</span>
+      <span class="swing-tag">Meena Bazaar</span>
+      <span class="swing-tag">Drzya by Ridhiiee Suuri</span>
+      <span class="swing-tag">Hazoorilal</span>
+      <span class="swing-tag">Sukriti &amp; Akriti</span>
+      <span class="swing-tag">Melange</span>
+      <span class="swing-tag">Mrs. G</span>
+      <span class="swing-tag">Nidhika Shekhar</span>
+      <span class="swing-tag">Drishti Chhabra</span>
+      <span class="swing-tag">Shikha Mehta</span>
+    </div>
+  </section>
+
+  <section id="experience" class="section experience">
+    <div class="section-head reveal">
+      <p class="eyebrow">Experience</p>
+      <h2>Four studios. One throughline.</h2>
+    </div>
+    <div class="timeline reveal">
+
+      <div class="timeline-item">
+        <span class="timeline-date">September 2024 &mdash; Present</span>
+        <h3 class="timeline-role">Senior Associate Graphic Designer</h3>
+        <span class="timeline-co">Growify Digital, Delhi</span>
+        <ul>
+          <li><strong>Luxury visual strategy &amp; e-commerce</strong> &mdash; end-to-end digital design for premier couture brands, including high-fidelity website assets, sophisticated emailers and storytelling-driven web interfaces.</li>
+          <li><strong>Performance-driven creative</strong> &mdash; concepting and executing high-conversion Meta ads and social layouts to optimise CTR, ROAS and digital brand presence.</li>
+          <li>Key brands: Tarun Tahiliani, Ridhi Mehra, Meena Bazaar, Drzya by Ridhiiee Suuri, Hazoorilal, Sukriti &amp; Akriti, Melange, Mrs. G, Nidhika Shekhar, Drishti Chhabra, Shikha Mehta and others.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <span class="timeline-date">April 2024 &mdash; July 2025</span>
+        <h3 class="timeline-role">Senior Graphic Designer</h3>
+        <span class="timeline-co">Divine Hindu, Gurgaon</span>
+        <ul>
+          <li>Designed campaign creative &mdash; Meta ad posts, Google ad posts and website banners &mdash; that communicated brand messaging to target audiences.</li>
+          <li>Maintained brand harmony across visual identity, branding &amp; packaging and presentations, coordinating directly with suppliers and printers.</li>
+          <li>Built infographics and A+ content / EBC storefront material for Amazon.</li>
+          <li>Built and managed a Shopify website for the brand's online experience.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <span class="timeline-date">April 2023 &mdash; March 2024</span>
+        <h3 class="timeline-role">Graphic Designer</h3>
+        <span class="timeline-co">Dhindora Club Marketing Agency, New Delhi</span>
+        <ul>
+          <li>Worked with modern frontend frameworks to create dynamic, interactive websites and pitch decks for e-commerce and FMCG brands.</li>
+          <li>Developed graphic design work &mdash; logos, branding &amp; packaging, brochures &mdash; for clients ranging from small businesses to large corporations.</li>
+          <li>Collaborated with suppliers and printers on final printed packaging.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <span class="timeline-date">July 2022 &mdash; March 2023</span>
+        <h3 class="timeline-role">Graphic Designer</h3>
+        <span class="timeline-co">Winzid Tech, Faridabad, Haryana</span>
+        <ul>
+          <li>Used Adobe Creative Suite to design logos, brochures, presentations and other visual elements.</li>
+          <li>Built pitch decks, infographics and A+ content / EBC storefront material for Amazon.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="toolkit" class="section toolkit">
+    <div class="section-head reveal">
+      <p class="eyebrow">Toolkit</p>
+      <h2>What&rsquo;s open, most days</h2>
+    </div>
+    <div class="swatch-grid reveal">
+      <div class="swatch"><div class="sw-chip c1"></div><span>Adobe Illustrator</span></div>
+      <div class="swatch"><div class="sw-chip c2"></div><span>Adobe Photoshop</span></div>
+      <div class="swatch"><div class="sw-chip c3"></div><span>Adobe InDesign</span></div>
+      <div class="swatch"><div class="sw-chip c4"></div><span>Adobe Lightroom</span></div>
+      <div class="swatch"><div class="sw-chip c1"></div><span>Figma</span></div>
+      <div class="swatch"><div class="sw-chip c2"></div><span>CorelDRAW</span></div>
+      <div class="swatch"><div class="sw-chip c3"></div><span>CapCut</span></div>
+      <div class="swatch"><div class="sw-chip c4"></div><span>Shopify</span></div>
+      <div class="swatch"><div class="sw-chip c1"></div><span>Adobe Firefly</span></div>
+      <div class="swatch"><div class="sw-chip c2"></div><span>Freepik Spaces</span></div>
+      <div class="swatch"><div class="sw-chip c3"></div><span>Gemini</span></div>
+    </div>
+  </section>
+
+  <section id="education" class="section education">
+    <div class="section-head reveal">
+      <p class="eyebrow">Education</p>
+      <h2>Paper trail</h2>
+    </div>
+    <div class="edu-grid reveal">
+      <div class="edu-card">
+        <span class="edu-year">2020 &mdash; 2024</span>
+        <p class="edu-name">Bachelor of Design</p>
+        <p class="edu-detail">Footwear Design &amp; Development Institute of India, Noida &mdash; 8.4 CGPA</p>
+      </div>
+      <div class="edu-card">
+        <span class="edu-year">2019</span>
+        <p class="edu-name">CBSE XII</p>
+        <p class="edu-detail">Vidya Bharti Chinmaya Vidyalaya &mdash; 82%</p>
+      </div>
+      <div class="edu-card">
+        <span class="edu-year">2017</span>
+        <p class="edu-name">CBSE X</p>
+        <p class="edu-detail">Vidya Bharti Chinmaya Vidyalaya &mdash; 8.4 CGPA</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact" class="contact">
+  <p class="eyebrow reveal">Say hello</p>
+  <h2 class="reveal">Let&rsquo;s make<br>something clear.</h2>
+  <div class="contact-links reveal">
+    <a class="tag-btn" href="mailto:kumarayush0656@gmail.com">kumarayush0656@gmail.com</a>
+    <a class="tag-btn" href="tel:+919304091084">+91 93040 91084</a>
+    <a class="tag-btn" href="https://www.behance.net/ayushkashyap31" target="_blank" rel="noopener">Behance ↗</a>
+    <a class="tag-btn" href="https://www.linkedin.com/in/ayush-kashyap-95839520b/" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </div>
+  <p class="foot-note reveal">Ayush Kashyap &mdash; Graphic Designer, Delhi &copy; 2026</p>
+</footer>
+
+<script>
+  (function(){
+    var els = document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){
+      els.forEach(function(el){ el.classList.add('in-view'); });
+      return;
+    }
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in-view');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function(el){ obs.observe(el); });
+  })();
+</script>
+
+</body>
+</html>
